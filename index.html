@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tirta Adhi Samsara — Web Developer & Cyber Security Enthusiast</title>
-<meta name="description" content="Portofolio Tirta Adhi Samsara, Web Developer dan Cyber Security Enthusiast dari Tangerang. Lihat project, pengalaman, dan kontak.">
+<title>Tirta Adhi Samsara | Junior Software &amp; Web Developer</title>
+<meta name="description" content="Portofolio Tirta Adhi Samsara, lulusan baru S1 Teknik Informatika Universitas Pamulang. Proyek web Laravel, Next.js, TypeScript, PHP, dan Android Kotlin.">
 <meta name="author" content="Tirta Adhi Samsara">
-<meta property="og:title" content="Tirta Adhi Samsara — Web Developer & Cyber Security Enthusiast">
-<meta property="og:description" content="Portofolio pribadi Tirta Adhi Samsara.">
+<meta property="og:title" content="Tirta Adhi Samsara | Junior Software & Web Developer">
+<meta property="og:description" content="Portofolio pengembangan web, mobile, dan proyek magang Tirta Adhi Samsara.">
 <meta property="og:image" content="assets/img/pp.webp">
 <meta property="og:url" content="https://tirtadhi.site">
 <meta name="google-site-verification" content="lKVJ3_8agV_OLEfYbb1fpQIop1sLCriqbN7tXs6Eaoo">
@@ -15,190 +15,1495 @@
 <link rel="shortcut icon" href="assets/img/icon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('theme');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', saved || pref);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
 <style>
-:root{--deep:#04222b;--sea:#0e7c86;--foam:#d8f3ee;--sand:#f4c97a;--ink:#e8f6f3;--mut:#8fb8b6;--line:rgba(216,243,238,.16);--panel:rgba(4,34,43,.72)}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--deep);color:var(--ink);font:400 1.05rem/1.65 'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-main,header,footer{position:relative;z-index:1}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--sand);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
-nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(20px,5vw,48px);background:linear-gradient(var(--deep),transparent)}
-nav b{font:800 1.1rem 'Bricolage Grotesque'}
-nav div{display:flex;gap:clamp(14px,3vw,30px)}
-nav a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--mut)}
-nav a:hover{color:var(--sand)}
-.hero{min-height:100svh;display:flex;align-items:center}
-.hero .wrap{width:100%}
-h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.02;letter-spacing:-.02em}
-h1{font-size:clamp(3.2rem,9.5vw,7.6rem);font-weight:800;max-width:9ch}
-.role{margin-top:22px;font-size:clamp(1.1rem,2.2vw,1.45rem);color:var(--foam);max-width:30ch;min-height:2.4em}
-.role em{font-style:normal;color:var(--sand);border-right:2px solid var(--sand);padding-right:3px}
-.cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--foam);transition:.2s}
-.btn.p{background:var(--sand);border-color:var(--sand);color:var(--deep)}
-.btn:hover{transform:translateY(-2px);background:var(--foam);color:var(--deep);border-color:var(--foam)}
-.hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:.85rem;color:var(--mut)}
-section{padding:clamp(72px,12vw,140px) 0}
-.pane{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,56px)}
-h2{font-size:clamp(2.2rem,5.5vw,4rem);font-weight:800;margin-bottom:28px}
-.about{display:grid;grid-template-columns:220px 1fr;gap:clamp(24px,5vw,56px);align-items:start}
-.about img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid var(--sand)}
-.about p{max-width:60ch;color:var(--foam)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.chips span{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;color:var(--mut)}
-.path{margin-top:48px;border-left:2px solid var(--line);padding-left:28px;display:grid;gap:30px}
-.path article{position:relative}
-.path article::before{content:"";position:absolute;left:-36px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 5px var(--deep)}
-.path h3{font-size:1.25rem;letter-spacing:0}
-.path time{display:block;color:var(--sand);font-size:.9rem;margin:2px 0 6px}
-.path p{color:var(--mut);max-width:62ch;font-size:.98rem}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.card{display:block;text-decoration:none;background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-6px);border-color:var(--sand)}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.card div{padding:18px 20px 22px}
-.card h3{font-size:1.35rem;letter-spacing:0}
-.card p{color:var(--mut);font-size:.95rem;margin:4px 0 12px}
-.tags{font-size:.85rem;color:var(--sand)}
-.more{margin-top:44px;font:800 1.5rem 'Bricolage Grotesque'}
-.list a{display:grid;grid-template-columns:minmax(150px,1fr) 2fr minmax(120px,1fr);gap:16px;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:.2s}
-.list a:hover{padding-left:16px;background:rgba(216,243,238,.06)}
-.list b{font-weight:600}
-.list span{color:var(--mut);font-size:.95rem}
-.list i{font-style:normal;color:var(--sand);font-size:.88rem;text-align:right}
-form{display:grid;gap:14px;max-width:560px}
-label{display:grid;gap:6px;font-weight:500}
-input,textarea{font:inherit;color:var(--ink);background:rgba(4,34,43,.6);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px}
-input:focus,textarea:focus{outline:none;border-color:var(--sand)}
-textarea{min-height:130px;resize:vertical}
-button.btn{cursor:pointer;font:inherit;font-weight:600;justify-self:start}
-#status{min-height:1.5em;color:var(--sand)}
-.soc{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px}
-.soc a{color:var(--foam)}
-footer{padding:40px 0 60px;color:var(--mut);font-size:.9rem}
-@media(max-width:720px){.about{grid-template-columns:1fr}.about img{max-width:150px}.list a{grid-template-columns:1fr;gap:2px}.list i{text-align:left}nav div a:nth-child(n+4){display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+:root {
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --plate: #EFECE4;
+  --ink: #161A1D;
+  --muted: #4E565E;
+  --line: #D4CFC3;
+  --control-border: #706C63;
+  --accent: #0F5C4D;
+  --accent-hover: #0B463B;
+  --accent-ink: #FFFFFF;
+  --danger: #9B2226;
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --max-w: 1120px;
+  --header-h: 64px;
+}
+
+[data-theme="dark"] {
+  --bg: #121517;
+  --surface: #1A1E21;
+  --plate: #22272B;
+  --ink: #F1EFEA;
+  --muted: #B2B8BE;
+  --line: #2F353B;
+  --control-border: #6C757D;
+  --accent: #6EC4B0;
+  --accent-hover: #8AD2C1;
+  --accent-ink: #0E1A17;
+  --danger: #FF8A8E;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 20px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.65 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a[href],
+button,
+summary,
+select,
+label[for],
+[role="button"] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 40px);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Header & Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  min-height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  white-space: nowrap;
+  padding: 8px 0;
+}
+
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:active {
+  color: var(--ink);
+  background: var(--plate);
+}
+
+.theme-btn,
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  font: 500 0.88rem/1 var(--font-body);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-btn:hover,
+.menu-btn:hover {
+  background: var(--plate);
+}
+
+.theme-btn:active,
+.menu-btn:active {
+  background: var(--line);
+}
+
+.menu-btn {
+  display: none;
+}
+
+.mobile-panel {
+  display: none;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding: 12px clamp(20px, 4vw, 40px) 20px;
+}
+
+.mobile-panel.open {
+  display: block;
+}
+
+.mobile-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.mobile-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+.mobile-panel a:hover {
+  background: var(--plate);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 22px;
+  border-radius: 6px;
+  font: 600 0.95rem/1.2 var(--font-body);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--control-border);
+}
+
+.btn-secondary:hover {
+  background: var(--plate);
+}
+
+/* Hero (Asymmetric Editorial) */
+.hero {
+  padding: clamp(44px, 8vw, 96px) 0 clamp(48px, 7vw, 84px);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.75fr);
+  gap: clamp(32px, 6vw, 72px);
+  align-items: center;
+}
+
+.hero-kicker {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+
+.hero-lead {
+  margin-top: 20px;
+  max-width: 52ch;
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+  color: var(--muted);
+}
+
+.hero-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-meta {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  max-width: 520px;
+}
+
+.hero-meta dt {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.hero-meta dd {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hero-figure {
+  margin: 0;
+}
+
+.hero-photo-frame {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--plate);
+}
+
+.hero-photo-frame img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.hero-figure figcaption {
+  margin-top: 10px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* Section Framework */
+section {
+  padding: clamp(52px, 8vw, 96px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+section:last-of-type {
+  border-bottom: 0;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.section-num {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 6px;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+  letter-spacing: -0.02em;
+}
+
+.section-sub {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+/* Filter Tabs */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.filter-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--control-border);
+  border-radius: 4px;
+  font: 500 0.9rem/1 var(--font-body);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-btn:hover {
+  background: var(--plate);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* Lead Case Studies (Alternating horizontal rows) */
+.lead-list {
+  display: grid;
+  gap: 28px;
+}
+
+.lead-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.lead-plate {
+  background: var(--plate);
+  padding: clamp(24px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  border-right: 1px solid var(--line);
+}
+
+.lead-index {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.lead-plate-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.lead-plate-note {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.lead-body {
+  padding: clamp(24px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.lead-body h3 {
+  font-size: 1.35rem;
+  margin-bottom: 8px;
+}
+
+.lead-body p {
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+.lead-stack {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-top: 12px;
+}
+
+.lead-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  align-self: flex-start;
+  padding: 0 2px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lead-link:hover {
+  color: var(--accent-hover);
+}
+
+/* Visual Gallery (Real screenshots only) */
+.subsection-title {
+  margin-top: clamp(44px, 6vw, 64px);
+  margin-bottom: 20px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.shot-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.shot-card:hover {
+  border-color: var(--accent);
+}
+
+.shot-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+  background: var(--plate);
+}
+
+.shot-info {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.shot-info h3 {
+  font-size: 1.15rem;
+}
+
+.shot-info p {
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.shot-meta {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* Archive List (Hairline-ruled rows) */
+.archive-list {
+  border-top: 1px solid var(--line);
+}
+
+.archive-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.1fr) minmax(0, 2fr) minmax(150px, 1fr);
+  gap: 8px 24px;
+  padding: 16px 6px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  align-items: baseline;
+  transition: background-color 0.15s ease;
+}
+
+.archive-row:hover {
+  background: var(--plate);
+}
+
+.archive-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.archive-desc {
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.archive-stack {
+  font-size: 0.86rem;
+  color: var(--accent);
+  text-align: right;
+  font-weight: 500;
+}
+
+/* Empty Filter State (R-27) */
+.empty-state {
+  padding: 36px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  text-align: left;
+}
+
+.empty-state p {
+  color: var(--muted);
+  margin: 8px 0 18px;
+}
+
+/* Experience & Education Ledger */
+.ledger {
+  border-top: 1px solid var(--line);
+}
+
+.ledger-item {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.35fr) minmax(0, 1fr);
+  gap: 10px 36px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ledger-date {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-content h3 {
+  font-size: 1.18rem;
+  margin-bottom: 4px;
+}
+
+.ledger-org {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.ledger-content p {
+  font-size: 0.96rem;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+/* Technical Skills Spec Rows */
+.spec-table {
+  border-top: 1px solid var(--line);
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.35fr) minmax(0, 1fr);
+  gap: 8px 36px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.spec-row dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.spec-row dd {
+  margin: 0;
+  color: var(--muted);
+  max-width: 64ch;
+}
+
+/* Contact Split Layout */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 6vw, 72px);
+  align-items: start;
+}
+
+.contact-links {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.contact-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
+}
+
+.contact-links a:hover {
+  background: var(--plate);
+}
+
+.contact-links span {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 34px);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--control-border);
+  border-radius: 4px;
+  min-height: 44px;
+}
+
+.field textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted);
+}
+
+.form-status {
+  min-height: 1.5em;
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.form-status.error {
+  color: var(--danger);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 40px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.footer-inner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Tablet breakpoint */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(200px, 0.75fr);
+    gap: 28px;
+  }
+
+  .lead-card {
+    grid-template-columns: 1fr;
+  }
+
+  .lead-plate {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    gap: 10px;
+  }
+
+  .archive-row {
+    grid-template-columns: minmax(150px, 1fr) minmax(0, 1.6fr);
+  }
+
+  .archive-stack {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 680px) {
+  .nav-links {
+    display: none;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero-figure {
+    order: -1;
+    max-width: 190px;
+  }
+
+  .hero-meta {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .archive-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .ledger-item,
+  .spec-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .lead-body,
+  .lead-plate {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
 </style>
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas>
-<nav aria-label="Navigasi utama"><b>Tirta</b><div><a href="#tentang">Tentang</a><a href="#perjalanan">Perjalanan</a><a href="#project">Project</a><a href="#kontak">Kontak</a></div></nav>
-<header class="hero"><div class="wrap">
-<h1>Tirta Adhi Samsara</h1>
-<p class="role">Saya seorang <em id="typed">Web Developer</em></p>
-<div class="cta"><a class="btn p" href="#project">Lihat project</a><a class="btn" href="#kontak">Hubungi saya</a></div>
-</div><span class="hint">Gerakkan mouse atau sentuh layar untuk memutar tetesan</span></header>
-<main>
-<section id="tentang"><div class="wrap"><div class="pane about">
-<img src="assets/img/pp.webp" alt="Foto Tirta Adhi Samsara" width="220" height="220">
-<div><h2>Tentang saya</h2>
-<p>Mahasiswa Teknik Informatika Universitas Pamulang yang tinggal di Tangerang. Saya membangun website dan aplikasi Android, serta sedang mendalami keamanan siber, machine learning, dan desain UI/UX.</p>
-<div class="chips"><span>Web Development</span><span>Cyber Security</span><span>Mobile Development</span><span>Machine Learning</span><span>UI/UX Design</span></div></div>
-</div></div></section>
+<a class="skip-link" href="#main">Lewati ke konten utama</a>
 
-<section id="perjalanan"><div class="wrap"><div class="pane"><h2>Perjalanan</h2>
-<div class="path">
-<article><h3>Magang di TVRI Stasiun DKI Jakarta</h3><time>April 2025 – Juni 2025</time><p>Merancang dan membangun website sistem inventaris untuk mendukung website SAKTI.</p></article>
-<article><h3>Informatics Study Club, Universitas Pamulang</h3><time>Mei 2024 – April 2025</time><p>Ikut sesi mingguan untuk belajar dan menerapkan pengembangan web dengan HTML, CSS, JavaScript, dan framework terkait, sambil berkolaborasi memecahkan masalah teknis.</p></article>
-<article><h3>Google Developer Student Club, UIN Syarif Hidayatullah Jakarta</h3><time>November 2023 – Juni 2024</time><p>Mengikuti kelas Android Development mingguan dan terpilih sebagai anggota terbaik. Mempelajari dasar aplikasi Android dengan Kotlin.</p></article>
-<article><h3>S1 Teknik Informatika, Universitas Pamulang</h3><time>2022 – sekarang</time><p>Belajar dasar pengembangan perangkat lunak, manajemen basis data, dan teknologi terbaru lewat project dan kerja tim.</p></article>
-<article><h3>OSIS SMA An-Nurmaniyah</h3><time>Oktober 2019 – Oktober 2021</time><p>Mengelola perlengkapan P3K di klinik sekolah, mendokumentasikan kegiatan lewat foto dan video, dan membantu menyelenggarakan acara selama pandemi.</p></article>
-</div></div></div></section>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">Tirta Adhi Samsara</a>
+    <nav class="nav-desktop" aria-label="Navigasi utama">
+      <ul class="nav-links">
+        <li><a href="#proyek">Proyek</a></li>
+        <li><a href="#pengalaman">Pengalaman</a></li>
+        <li><a href="#keahlian">Keahlian</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">Mode gelap</button>
+      <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+    </nav>
+  </div>
+  <nav class="mobile-panel" id="mobile-nav" aria-label="Navigasi seluler">
+    <ul>
+      <li><a href="#proyek">Proyek</a></li>
+      <li><a href="#pengalaman">Pengalaman</a></li>
+      <li><a href="#keahlian">Keahlian</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+</header>
 
-<section id="project"><div class="wrap"><h2>Project</h2>
-<div class="feat" id="feat"></div>
-<h3 class="more">Project lainnya</h3><div class="list" id="list"></div>
-</div></section>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hero-kicker">S1 Teknik Informatika · Tangerang, Indonesia</p>
+        <h1>Tirta Adhi Samsara</h1>
+        <p class="hero-lead">
+          Pengembang web dengan pengalaman membangun aplikasi menggunakan Laravel, Next.js, TypeScript, dan PHP. Pernah merancang sistem inventaris berbasis web saat magang di TVRI Stasiun DKI Jakarta.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#proyek">Lihat proyek pilihan</a>
+          <a class="btn btn-secondary" href="#kontak">Hubungi saya</a>
+        </div>
+        <dl class="hero-meta">
+          <div>
+            <dt>Fokus utama</dt>
+            <dd>Full-Stack Web &amp; Software Developer</dd>
+          </div>
+          <div>
+            <dt>Pendidikan</dt>
+            <dd>Universitas Pamulang (2022 - sekarang)</dd>
+          </div>
+        </dl>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-photo-frame">
+          <img src="assets/img/pp.webp" alt="Foto profil Tirta Adhi Samsara" width="640" height="640" fetchpriority="high">
+        </div>
+        <figcaption>Tangerang, Indonesia · Siap untuk posisi Junior Software / Web Developer.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-<section id="kontak"><div class="wrap"><div class="pane"><h2>Ayo ngobrol</h2>
-<form id="f" name="tirtadhi-contact-form">
-<label>Nama<input name="nama" required autocomplete="name"></label>
-<label>Email<input name="email" type="email" required autocomplete="email"></label>
-<label>Pesan<textarea name="pesan" required></textarea></label>
-<button class="btn p" type="submit">Kirim pesan</button><p id="status" role="status"></p>
-</form>
-<div class="soc"><a href="https://www.linkedin.com/in/tirtaadhisamsara" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/tirtadhi" target="_blank" rel="noopener">GitHub</a><a href="https://instagram.com/tirtadhi" target="_blank" rel="noopener">Instagram</a></div>
-</div></div></section>
+  <section id="proyek">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-num">01 / Portofolio</span>
+          <h2>Proyek pilihan</h2>
+        </div>
+        <p class="section-sub">
+          Kumpulan proyek orisinal dan kolaborasi tim yang saya kerjakan sendiri selama kuliah dan magang. Repo fork tidak dimasukkan.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Saring proyek berdasarkan kategori">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Semua</button>
+        <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+        <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
+        <button type="button" class="filter-btn" data-filter="script" aria-pressed="false">Data &amp; Script</button>
+      </div>
+
+      <div class="lead-list" id="lead-list"></div>
+
+      <div id="gallery-section">
+        <h3 class="subsection-title">Tampilan aplikasi</h3>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+
+      <div id="archive-section">
+        <h3 class="subsection-title">Proyek lainnya</h3>
+        <div class="archive-list" id="archive-list"></div>
+      </div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <h3>Tidak ada proyek di kategori ini</h3>
+        <p>Coba pilih kategori lain untuk melihat proyek yang tersedia.</p>
+        <button type="button" class="btn btn-secondary" id="reset-filter">Tampilkan semua proyek</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pengalaman">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-num">02 / Rekam Jejak</span>
+          <h2>Pengalaman dan pendidikan</h2>
+        </div>
+      </div>
+
+      <div class="ledger">
+        <article class="ledger-item">
+          <div class="ledger-date">Apr 2025 - Jun 2025</div>
+          <div class="ledger-content">
+            <h3>Magang Web Developer</h3>
+            <p class="ledger-org">TVRI Stasiun DKI Jakarta</p>
+            <p>Merancang dan membangun aplikasi web sistem inventaris barang menggunakan PHP, MySQL, dan SCSS untuk mendukung operasional website SAKTI.</p>
+          </div>
+        </article>
+        <article class="ledger-item">
+          <div class="ledger-date">2022 - sekarang</div>
+          <div class="ledger-content">
+            <h3>S1 Teknik Informatika</h3>
+            <p class="ledger-org">Universitas Pamulang</p>
+            <p>Mempelajari dasar rekayasa perangkat lunak, pemrograman web, basis data relasional, dan kerja tim melalui berbagai proyek kuliah.</p>
+          </div>
+        </article>
+        <article class="ledger-item">
+          <div class="ledger-date">Mei 2024 - Apr 2025</div>
+          <div class="ledger-content">
+            <h3>Anggota Informatics Study Club</h3>
+            <p class="ledger-org">Universitas Pamulang</p>
+            <p>Mengikuti sesi mingguan pengembangan web dengan HTML, CSS, JavaScript, dan kolaborasi pemecahan masalah teknis bersama tim.</p>
+          </div>
+        </article>
+        <article class="ledger-item">
+          <div class="ledger-date">Nov 2023 - Jun 2024</div>
+          <div class="ledger-content">
+            <h3>Peserta Kelas Android Development</h3>
+            <p class="ledger-org">Google Developer Student Club, UIN Syarif Hidayatullah Jakarta</p>
+            <p>Mempelajari dasar aplikasi Android menggunakan Kotlin dan terpilih sebagai anggota terbaik pada kelas tersebut.</p>
+          </div>
+        </article>
+        <article class="ledger-item">
+          <div class="ledger-date">Okt 2019 - Okt 2021</div>
+          <div class="ledger-content">
+            <h3>Pengurus OSIS</h3>
+            <p class="ledger-org">SMA An-Nurmaniyah</p>
+            <p>Mengelola perlengkapan P3K klinik sekolah, mendokumentasikan kegiatan lewat foto dan video, serta membantu pelaksanaan acara selama pandemi.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="keahlian">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-num">03 / Kemampuan</span>
+          <h2>Keahlian teknis</h2>
+        </div>
+      </div>
+
+      <dl class="spec-table">
+        <div class="spec-row">
+          <dt>Bahasa &amp; Framework</dt>
+          <dd>PHP (Laravel 12, Filament 3), TypeScript, JavaScript, Next.js 16, React 19, HTML5, CSS3, Tailwind CSS v4, Bootstrap 5, Kotlin (dasar Android)</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Basis Data &amp; Perangkat</dt>
+          <dd>MySQL, Firebase (Auth, Realtime Database, Storage), Git, GitHub, Docker Compose (dasar), VS Code, Vercel</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Bidang yang Sedang Didalami</dt>
+          <dd>Pengujian keamanan aplikasi web dasar, automasi Python, dan dasar machine learning (Pandas, TensorFlow)</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="section-num">04 / Kontak</span>
+        <h2>Hubungi saya</h2>
+        <p class="section-sub" style="margin-top: 12px;">
+          Terbuka untuk diskusi lowongan kerja penuh waktu maupun proyek kolaborasi posisi Junior Software Developer dan Web Developer.
+        </p>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/tirtaadhisamsara" target="_blank" rel="noopener">
+            LinkedIn
+            <span>linkedin.com/in/tirtaadhisamsara</span>
+          </a>
+          <a href="https://github.com/tirtadhi" target="_blank" rel="noopener">
+            GitHub
+            <span>github.com/tirtadhi</span>
+          </a>
+          <a href="https://instagram.com/tirtadhi" target="_blank" rel="noopener">
+            Instagram
+            <span>@tirtadhi</span>
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contact-form" name="tirtadhi-contact-form" novalidate>
+        <div class="field">
+          <label for="nama">Nama</label>
+          <input id="nama" name="nama" type="text" required autocomplete="name" placeholder="Nama lengkap atau nama perusahaan">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="nama@perusahaan.com">
+        </div>
+        <div class="field">
+          <label for="pesan">Pesan</label>
+          <textarea id="pesan" name="pesan" required placeholder="Tuliskan detail posisi, jadwal wawancara, atau pertanyaan Anda"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" id="submit-btn">Kirim pesan ke Tirta</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap">© 2026 Tirta Adhi Samsara · Tangerang, Indonesia</div></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>&copy; 2026 Tirta Adhi Samsara · Tangerang, Indonesia</span>
+    <a href="#top">Kembali ke atas</a>
+  </div>
+</footer>
+
 <script>
-const G='https://github.com/tirtadhi/';
-const P=[
-['YGGDRASIL','Sistem manajemen perpustakaan dengan antarmuka yang mudah dipakai','PHP · MySQL · JavaScript','YGGDRASIL','assets/img/Projects/YGGDRASIL.webp'],
-['HarvestTech','Aplikasi mobile CRUD lengkap dengan Firebase','Kotlin · Firebase · Android','Tugas_Kelompok_BasisData','assets/img/Projects/tg-bsdt.webp'],
-['WEB ISC','Website Informatics Study Club dengan desain glassmorphism','HTML · Bootstrap 5 · JavaScript','web-ISC','assets/img/Projects/web-isc.webp'],
-['11 Express','Website company profile yang responsif','SCSS · Bootstrap · JavaScript','Team-11','assets/img/Projects/11express.webp'],
-['ZOE Hotel','Sistem pemesanan hotel modern','TypeScript · React · Node.js','ZOEHotel'],
-['Sistem Inventaris','Sistem inventaris untuk TVRI Jakarta (project magang)','SCSS · PHP · MySQL','SistemInventaris'],
-['Lustrous Boutique','Platform e-commerce lengkap untuk butik fashion','PHP · MySQL · Bootstrap','Lustrous-Boutique'],
-['Beritarium','Portal berita dengan Laravel','Laravel · Blade · MySQL','beritarium'],
-['Customer Segmentation','Analisis segmentasi pelanggan dengan machine learning','Python · TensorFlow · Pandas','CustomerSegmentation-ML'],
-['Android Beginner App','Submission Dicoding: aplikasi Android untuk pemula','Kotlin · Android Studio','Submission_Belajar-Membuat-Aplikasi-Android-untuk-Pemula'],
-['Wedding Invitations','Website undangan pernikahan','HTML · CSS · JavaScript','website-wedding-invitations'],
-['Instagram Follow Checker','Cek siapa yang tidak follow balik, otomatis dengan Python','Python · Automation','Instagram-Follow-Back-Checker'],
-['Quiz Kemerdekaan','Game kuis interaktif seputar kemerdekaan Indonesia','JavaScript · HTML · CSS','GameQuizKemerdekaan'],
-['Management Web CRUD','Aplikasi CRUD lengkap dengan PHP','PHP · MySQL · Bootstrap','management-web-application-CRUD'],
-['Web Programming Basics','Submission Dicoding: dasar pemrograman web','HTML5 · CSS3 · Responsive','Submission-Belajar-Dasar-Pemrograman-Web-Dicoding']];
-const feat=document.getElementById('feat'),list=document.getElementById('list');
-P.forEach(p=>{const[t,d,s,r,img]=p,u=G+r;
- if(img)feat.insertAdjacentHTML('beforeend',`<a class="card" href="${u}" target="_blank" rel="noopener"><img src="${img}" alt="Tampilan ${t}" loading="lazy"><div><h3>${t}</h3><p>${d}</p><span class="tags">${s}</span></div></a>`);
- else list.insertAdjacentHTML('beforeend',`<a href="${u}" target="_blank" rel="noopener"><b>${t}</b><span>${d}</span><i>${s}</i></a>`)});
+(function () {
+  var GITHUB_BASE = 'https://github.com/tirtadhi/';
 
-// efek mengetik
-const el=document.getElementById('typed'),W=['Web Developer','Cyber Security Enthusiast','Frontend Developer','Problem Solver','Creative Coder'];
-let wi=0,ci=0,del=false;
-(function tick(){const w=W[wi];ci+=del?-1:1;el.textContent=w.slice(0,ci);let t=del?45:95;
- if(!del&&ci===w.length){del=true;t=1800}else if(del&&ci===0){del=false;wi=(wi+1)%W.length;t=300}setTimeout(tick,t)})();
+  var LEAD_PROJECTS = [
+    {
+      index: '01 · 2025',
+      title: 'ZOE Hotel',
+      plateNote: 'Repositori publik · dokumentasi sistem & deployment tersedia di GitHub',
+      desc: 'Aplikasi web pemesanan hotel yang dibangun penuh dengan TypeScript, Next.js 16, React 19, dan Tailwind CSS v4. Dilengkapi dokumentasi alur sistem, changelog, dan panduan deployment.',
+      stack: 'Next.js 16 · React 19 · TypeScript · Tailwind CSS v4',
+      repo: 'ZOEHotel',
+      category: 'web'
+    },
+    {
+      index: '02 · 2025',
+      title: 'Beritarium',
+      plateNote: 'Repositori publik · panel admin & konfigurasi deployment Vercel',
+      desc: 'Portal berita berbasis Laravel 12 dengan panel administrasi Filament 3 dan basis data MySQL, disiapkan dengan konfigurasi deployment Vercel.',
+      stack: 'Laravel 12 · Filament 3 · PHP 8.2 · MySQL',
+      repo: 'beritarium',
+      category: 'web'
+    },
+    {
+      index: '03 · 2025',
+      title: 'Sistem Inventaris TVRI',
+      plateNote: 'Proyek kerja praktik · TVRI Stasiun DKI Jakarta',
+      desc: 'Aplikasi pencatatan barang masuk dan keluar untuk mendukung website SAKTI TVRI Jakarta. Dikerjakan bersama tim dengan fitur ekspor data dan autentikasi pengguna.',
+      stack: 'PHP · MySQL · SCSS · JavaScript',
+      repo: 'SistemInventaris',
+      category: 'web'
+    }
+  ];
 
-// form kontak (Google Apps Script yang sama dengan situs lama)
-const URL_G='https://script.google.com/macros/s/AKfycbxc4UgGPPgHFK1wCod8ihyecLk3MnaYyPUDi8eYCzlxa7LnbJq4MoYKjZjnI_2I5KDxYQ/exec';
-const f=document.getElementById('f'),st=document.getElementById('status');
-f.addEventListener('submit',e=>{e.preventDefault();st.textContent='Mengirim…';
- fetch(URL_G,{method:'POST',body:new FormData(f)}).then(()=>{st.textContent='Pesan terkirim. Terima kasih, saya akan membalas secepatnya.';f.reset()}).catch(()=>{st.textContent='Pesan gagal terkirim. Periksa koneksi lalu coba lagi.'})});
+  var GALLERY_PROJECTS = [
+    {
+      title: 'YGGDRASIL',
+      desc: 'Sistem manajemen perpustakaan kolaborasi tim dengan dashboard admin dan anggota.',
+      stack: 'PHP · MySQL · JavaScript',
+      repo: 'YGGDRASIL',
+      img: 'assets/img/Projects/YGGDRASIL.webp',
+      w: 1920,
+      h: 1080,
+      category: 'web'
+    },
+    {
+      title: 'HarvestTech',
+      desc: 'Aplikasi Android CRUD tugas kelompok basis data terhubung ke layanan Firebase.',
+      stack: 'Kotlin · Android · Firebase',
+      repo: 'Tugas_Kelompok_BasisData',
+      img: 'assets/img/Projects/tg-bsdt.webp',
+      w: 706,
+      h: 397,
+      category: 'mobile'
+    },
+    {
+      title: 'WEB ISC',
+      desc: 'Website profil Informatics Study Club Universitas Pamulang dengan navigasi tetap dan modal login.',
+      stack: 'HTML · Bootstrap 5 · JavaScript',
+      repo: 'web-ISC',
+      img: 'assets/img/Projects/web-isc.webp',
+      w: 1920,
+      h: 1080,
+      category: 'web'
+    },
+    {
+      title: '11 Express',
+      desc: 'Website company profile jasa pengiriman yang responsif untuk desktop dan ponsel.',
+      stack: 'SCSS · Bootstrap · JavaScript',
+      repo: 'Team-11',
+      img: 'assets/img/Projects/11express.webp',
+      w: 1919,
+      h: 812,
+      category: 'web'
+    }
+  ];
 
-// scene 3D: tetesan air + kerangka wireframe
-(function(){
- const cv=document.getElementById('scene');
- let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
- R.setPixelRatio(Math.min(devicePixelRatio,2));
- const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,50);C.position.z=6;
- S.add(new THREE.AmbientLight(0x6fd0d0,.5));
- const L1=new THREE.PointLight(0xf4c97a,2.2,30);L1.position.set(4,3,5);S.add(L1);
- const L2=new THREE.PointLight(0x2fe0e0,2,30);L2.position.set(-5,-2,3);S.add(L2);
- const g=new THREE.IcosahedronGeometry(1.5,20),base=g.attributes.position.array.slice(),pos=g.attributes.position;
- const orb=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x0e7c86,metalness:.55,roughness:.16,emissive:0x03343c}));
- const cage=new THREE.Mesh(new THREE.IcosahedronGeometry(2.05,1),new THREE.MeshBasicMaterial({color:0xd8f3ee,wireframe:true,transparent:true,opacity:.22}));
- const ring=new THREE.Mesh(new THREE.TorusGeometry(2.7,.012,8,160),new THREE.MeshBasicMaterial({color:0xf4c97a}));ring.rotation.x=1.2;
- const N=260,pp=new Float32Array(N*3);for(let i=0;i<N;i++){const r=3+Math.random()*3,a=Math.random()*6.283,b=Math.acos(2*Math.random()-1);pp[i*3]=r*Math.sin(b)*Math.cos(a);pp[i*3+1]=r*Math.cos(b);pp[i*3+2]=r*Math.sin(b)*Math.sin(a)}
- const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
- const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xd8f3ee,size:.035,transparent:true,opacity:.7}));
- const grp=new THREE.Group();grp.add(orb,cage,ring);S.add(grp,pts);
- let mx=0,my=0,tx=0,ty=0,sy=0;
- addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
- addEventListener('scroll',()=>{sy=scrollY/Math.max(1,document.body.scrollHeight-innerHeight)});
- function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
- addEventListener('resize',size);size();
- const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
- function frame(t){t*=.001;
-  if(!still)for(let i=0;i<pos.count;i++){const x=base[i*3],y=base[i*3+1],z=base[i*3+2];
-   const d=1+.13*Math.sin(x*2.2+t*1.1)*Math.cos(y*2.4+t*.9)+.09*Math.sin(z*3+t*1.4);
-   pos.setXYZ(i,x*d,y*d,z*d)}
-  pos.needsUpdate=true;g.computeVertexNormals();
-  tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
-  const wide=innerWidth>820;
-  grp.position.x=(wide?2.2:0)-sy*(wide?3.6:0);
-  grp.position.y=(wide?0:1.6)-sy*1.2;
-  grp.scale.setScalar((wide?1:.6)*(1-sy*.35));
-  grp.rotation.y=t*.15+tx*2;grp.rotation.x=ty*1.2;
-  cage.rotation.y=-t*.12;ring.rotation.z=t*.2;pts.rotation.y=t*.02;
-  R.render(S,C);requestAnimationFrame(frame)}
- requestAnimationFrame(frame);
+  var ARCHIVE_PROJECTS = [
+    {
+      title: 'ServisKu Vehicle Maintenance Tracker',
+      desc: 'Pelacak jadwal dan riwayat perawatan kendaraan di sisi browser.',
+      stack: 'JavaScript · HTML · CSS',
+      repo: 'ServisKu-Vehicle-Maintenance-Tracker',
+      category: 'web'
+    },
+    {
+      title: 'Website Undangan Pernikahan',
+      desc: 'Template undangan pernikahan responsif dengan dukungan peta dan hitung mundur.',
+      stack: 'HTML · Bootstrap 5 · JavaScript',
+      repo: 'website-wedding-invitations',
+      category: 'web'
+    },
+    {
+      title: 'Lustrous Boutique',
+      desc: 'Website e-commerce butik fashion kolaborasi tim dengan katalog dan keranjang.',
+      stack: 'PHP · MySQL · Bootstrap',
+      repo: 'Lustrous-Boutique',
+      category: 'web'
+    },
+    {
+      title: 'Notes App Back-End',
+      desc: 'REST API catatan sederhana sebagai submission kelas back-end Dicoding.',
+      stack: 'JavaScript · Node.js',
+      repo: 'notes-app-back-end-by-Dicoding',
+      category: 'web'
+    },
+    {
+      title: 'Android Beginner App',
+      desc: 'Submission kelas Belajar Membuat Aplikasi Android untuk Pemula di Dicoding.',
+      stack: 'Kotlin · Android Studio',
+      repo: 'Submission_Belajar-Membuat-Aplikasi-Android-untuk-Pemula',
+      category: 'mobile'
+    },
+    {
+      title: 'Customer Segmentation ML',
+      desc: 'Submission analisis segmentasi pelanggan untuk kelas Machine Learning pemula Dicoding.',
+      stack: 'Python · Pandas · TensorFlow',
+      repo: 'CustomerSegmentation-ML',
+      category: 'script'
+    },
+    {
+      title: 'Instagram Follow-Back Checker',
+      desc: 'Skrip Python untuk mengecek akun Instagram yang tidak mengikuti balik.',
+      stack: 'Python',
+      repo: 'Instagram-Follow-Back-Checker',
+      category: 'script'
+    },
+    {
+      title: 'Management Web Application CRUD',
+      desc: 'Aplikasi manajemen data CRUD dasar menggunakan PHP dan MySQL.',
+      stack: 'PHP · MySQL · Bootstrap',
+      repo: 'management-web-application-CRUD',
+      category: 'web'
+    },
+    {
+      title: 'Game Quiz Kemerdekaan',
+      desc: 'Permainan kuis interaktif bertema kemerdekaan Indonesia.',
+      stack: 'JavaScript · HTML · CSS',
+      repo: 'GameQuizKemerdekaan',
+      category: 'web'
+    },
+    {
+      title: 'Web Programming Basics',
+      desc: 'Submission dasar pemrograman web responsif di Dicoding.',
+      stack: 'HTML5 · CSS3',
+      repo: 'Submission-Belajar-Dasar-Pemrograman-Web-Dicoding',
+      category: 'web'
+    }
+  ];
+
+  var leadList = document.getElementById('lead-list');
+  var gallerySection = document.getElementById('gallery-section');
+  var galleryGrid = document.getElementById('gallery-grid');
+  var archiveSection = document.getElementById('archive-section');
+  var archiveList = document.getElementById('archive-list');
+  var emptyState = document.getElementById('empty-state');
+  var filterButtons = document.querySelectorAll('.filter-btn');
+  var resetFilterBtn = document.getElementById('reset-filter');
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (typeof text === 'string') node.textContent = text;
+    return node;
+  }
+
+  function renderProjects(filter) {
+    leadList.innerHTML = '';
+    galleryGrid.innerHTML = '';
+    archiveList.innerHTML = '';
+
+    var leads = LEAD_PROJECTS.filter(function (p) { return filter === 'all' || p.category === filter; });
+    var shots = GALLERY_PROJECTS.filter(function (p) { return filter === 'all' || p.category === filter; });
+    var rest = ARCHIVE_PROJECTS.filter(function (p) { return filter === 'all' || p.category === filter; });
+
+    leads.forEach(function (p) {
+      var card = el('article', 'lead-card');
+      var plate = el('div', 'lead-plate');
+      plate.appendChild(el('span', 'lead-index', p.index));
+      plate.appendChild(el('div', 'lead-plate-title', p.title));
+      plate.appendChild(el('p', 'lead-plate-note', p.plateNote));
+
+      var body = el('div', 'lead-body');
+      var top = el('div');
+      top.appendChild(el('h3', '', p.title));
+      top.appendChild(el('p', '', p.desc));
+      top.appendChild(el('p', 'lead-stack', p.stack));
+
+      var link = el('a', 'lead-link', 'Buka repositori ' + p.title + ' di GitHub');
+      link.href = GITHUB_BASE + p.repo;
+      link.target = '_blank';
+      link.rel = 'noopener';
+
+      body.appendChild(top);
+      body.appendChild(link);
+      card.appendChild(plate);
+      card.appendChild(body);
+      leadList.appendChild(card);
+    });
+
+    shots.forEach(function (p) {
+      var link = el('a', 'shot-card');
+      link.href = GITHUB_BASE + p.repo;
+      link.target = '_blank';
+      link.rel = 'noopener';
+
+      var img = document.createElement('img');
+      img.src = p.img;
+      img.alt = 'Tampilan aplikasi ' + p.title;
+      img.width = p.w;
+      img.height = p.h;
+      img.loading = 'lazy';
+
+      var info = el('div', 'shot-info');
+      info.appendChild(el('h3', '', p.title));
+      info.appendChild(el('p', '', p.desc));
+      info.appendChild(el('span', 'shot-meta', p.stack));
+
+      link.appendChild(img);
+      link.appendChild(info);
+      galleryGrid.appendChild(link);
+    });
+
+    rest.forEach(function (p) {
+      var row = el('a', 'archive-row');
+      row.href = GITHUB_BASE + p.repo;
+      row.target = '_blank';
+      row.rel = 'noopener';
+      row.appendChild(el('span', 'archive-name', p.title));
+      row.appendChild(el('span', 'archive-desc', p.desc));
+      row.appendChild(el('span', 'archive-stack', p.stack));
+      archiveList.appendChild(row);
+    });
+
+    leadList.hidden = leads.length === 0;
+    gallerySection.hidden = shots.length === 0;
+    archiveSection.hidden = rest.length === 0;
+    emptyState.hidden = (leads.length + shots.length + rest.length) > 0;
+  }
+
+  function setFilter(filter) {
+    filterButtons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === filter ? 'true' : 'false');
+    });
+    renderProjects(filter);
+  }
+
+  filterButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setFilter(btn.getAttribute('data-filter'));
+    });
+  });
+
+  resetFilterBtn.addEventListener('click', function () {
+    setFilter('all');
+  });
+
+  renderProjects('all');
+
+  // Theme toggle (light / dark)
+  var themeBtn = document.getElementById('theme-toggle');
+  function syncThemeLabel() {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeBtn.textContent = isDark ? 'Mode terang' : 'Mode gelap';
+    themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+  }
+  syncThemeLabel();
+
+  themeBtn.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncThemeLabel();
+  });
+
+  // Mobile navigation toggle
+  var menuBtn = document.getElementById('menu-toggle');
+  var mobileNav = document.getElementById('mobile-nav');
+  function closeMenu() {
+    mobileNav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.textContent = 'Menu';
+  }
+  menuBtn.addEventListener('click', function () {
+    var open = mobileNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.textContent = open ? 'Tutup' : 'Menu';
+  });
+  mobileNav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+      closeMenu();
+      menuBtn.focus();
+    }
+  });
+
+  // Contact form (existing Google Apps Script endpoint)
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxc4UgGPPgHFK1wCod8ihyecLk3MnaYyPUDi8eYCzlxa7LnbJq4MoYKjZjnI_2I5KDxYQ/exec';
+  var form = document.getElementById('contact-form');
+  var statusEl = document.getElementById('form-status');
+  var submitBtn = document.getElementById('submit-btn');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    statusEl.className = 'form-status';
+
+    var nama = form.nama.value.trim();
+    var email = form.email.value.trim();
+    var pesan = form.pesan.value.trim();
+
+    if (!nama) {
+      statusEl.className = 'form-status error';
+      statusEl.textContent = 'Isi nama Anda terlebih dahulu.';
+      form.nama.focus();
+      return;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      statusEl.className = 'form-status error';
+      statusEl.textContent = 'Masukkan alamat email yang valid.';
+      form.email.focus();
+      return;
+    }
+    if (pesan.length < 5) {
+      statusEl.className = 'form-status error';
+      statusEl.textContent = 'Tuliskan pesan minimal 5 karakter.';
+      form.pesan.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    statusEl.textContent = 'Mengirim pesan...';
+
+    fetch(SCRIPT_URL, { method: 'POST', body: new FormData(form) })
+      .then(function () {
+        statusEl.textContent = 'Pesan terkirim. Terima kasih, saya akan membalas secepatnya.';
+        form.reset();
+      })
+      .catch(function () {
+        statusEl.className = 'form-status error';
+        statusEl.textContent = 'Pesan gagal terkirim. Periksa koneksi internet Anda lalu coba lagi.';
+      })
+      .finally(function () {
+        submitBtn.disabled = false;
+      });
+  });
 })();
 </script>
 </body>
