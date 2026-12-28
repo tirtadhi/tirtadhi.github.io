@@ -1113,8 +1113,14 @@ h2 {
   animation: splashIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+.splash-loader {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
 .splash-bar {
-  width: 140px;
+  width: 180px;
   height: 2px;
   background: var(--line);
   overflow: hidden;
@@ -1122,24 +1128,23 @@ h2 {
 }
 
 .splash-bar-fill {
-  width: 100%;
+  width: 0%;
   height: 100%;
   background: var(--accent);
-  transform-origin: left center;
-  transform: scaleX(0);
-  animation: splashLoad 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-pct {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
 }
 
 @keyframes splashIn {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes splashLoad {
-  to {
-    transform: scaleX(1);
   }
 }
 
@@ -1262,7 +1267,10 @@ h2 {
 <body>
 <div class="splash" id="splash" aria-hidden="true">
   <span class="splash-mark">tirtadhi.</span>
-  <span class="splash-bar"><span class="splash-bar-fill"></span></span>
+  <div class="splash-loader">
+    <div class="splash-bar"><div class="splash-bar-fill" id="splash-fill"></div></div>
+    <span class="splash-pct" id="splash-pct">0%</span>
+  </div>
 </div>
 <a class="skip-link" href="#main">Lewati ke konten utama</a>
 
@@ -1884,20 +1892,43 @@ h2 {
         submitBtn.disabled = false;
       });
   });
-  // Lightweight splash screen (auto-dismiss with safety fallback)
+  // Lightweight splash screen with smooth left-to-right progress bar & percentage
   var splash = document.getElementById('splash');
+  var splashFill = document.getElementById('splash-fill');
+  var splashPct = document.getElementById('splash-pct');
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (splash) {
     if (prefersReduced) {
       splash.remove();
     } else {
-      var hideSplash = function () {
-        if (!splash || splash.classList.contains('done')) return;
-        splash.classList.add('done');
-        setTimeout(function () { if (splash.parentNode) splash.remove(); }, 500);
-      };
-      setTimeout(hideSplash, 950);
-      window.addEventListener('load', function () { setTimeout(hideSplash, 700); }, { once: true });
+      var duration = 1100;
+      var startTime = performance.now();
+      var finished = false;
+      function finishSplash() {
+        if (finished) return;
+        finished = true;
+        if (splashFill) splashFill.style.width = '100%';
+        if (splashPct) splashPct.textContent = '100%';
+        setTimeout(function () {
+          splash.classList.add('done');
+          setTimeout(function () { if (splash.parentNode) splash.remove(); }, 500);
+        }, 120);
+      }
+      function stepSplash(now) {
+        if (finished) return;
+        var t = Math.min(1, (now - startTime) / duration);
+        var eased = 1 - Math.pow(1 - t, 3);
+        var pct = Math.round(eased * 100);
+        if (splashFill) splashFill.style.width = pct + '%';
+        if (splashPct) splashPct.textContent = pct + '%';
+        if (t < 1) {
+          requestAnimationFrame(stepSplash);
+        } else {
+          finishSplash();
+        }
+      }
+      requestAnimationFrame(stepSplash);
+      setTimeout(finishSplash, duration + 250);
     }
   }
 
