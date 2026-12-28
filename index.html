@@ -659,89 +659,110 @@ h2 {
   border-color: var(--accent);
 }
 
-/* Lead Case Studies (full-width horizontal bands) */
+/* Lead Case Studies (open full-width editorial index rows, no box-in-box cards) */
 .lead-list {
-  display: grid;
-  gap: 24px;
+  border-top: 1px solid var(--line);
 }
 
-.lead-card {
+.lead-row {
   display: grid;
-  grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(90px, 0.14fr) minmax(0, 1.15fr) minmax(220px, 0.65fr);
+  gap: 16px clamp(24px, 4vw, 56px);
+  padding: clamp(26px, 3.4vw, 42px) 8px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  align-items: start;
+  transition: background-color 0.2s ease;
+}
+
+.lead-row:hover {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
 }
 
-.lead-plate {
-  background: var(--plate);
-  padding: clamp(24px, 3vw, 40px);
+.lead-meta-left {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  border-right: 1px solid var(--line);
+  gap: 4px;
+  padding-top: 6px;
 }
 
 .lead-index {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
-.lead-plate-title {
-  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  color: var(--ink);
-}
-
-.lead-plate-note {
-  font-size: 0.88rem;
+.lead-year {
+  font-size: 0.84rem;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
-.lead-body {
-  padding: clamp(24px, 3vw, 40px);
+.lead-main {
+  min-width: 0;
+}
+
+.lead-title {
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.1;
+  color: var(--ink);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.15s ease;
+}
+
+.lead-row:hover .lead-title {
+  transform: translateX(6px);
+  color: var(--accent);
+}
+
+.lead-desc {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.98rem;
+  max-width: 60ch;
+}
+
+.lead-side {
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 20px;
+  gap: 12px;
+  text-align: right;
+  padding-top: 6px;
 }
 
-.lead-body h3 {
-  font-size: 1.35rem;
-  margin-bottom: 10px;
-}
-
-.lead-body p {
+.lead-role {
+  font-size: 0.86rem;
   color: var(--muted);
-  max-width: 72ch;
 }
 
 .lead-stack {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--ink);
-  margin-top: 14px;
 }
 
-.lead-link {
+.lead-action {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  align-self: flex-start;
-  color: var(--accent);
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.9rem;
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--accent);
 }
 
-.lead-link:hover {
-  color: var(--accent-hover);
+.lead-action-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.lead-row:hover .lead-action-arrow {
+  transform: translate(3px, -2px);
 }
 
 /* Gallery (4-col wide on desktop? 2-col crisp large screenshots) */
@@ -1165,14 +1186,16 @@ h2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .lead-card {
-    grid-template-columns: 1fr;
+  .lead-row {
+    grid-template-columns: minmax(70px, auto) minmax(0, 1fr);
+    gap: 12px 24px;
   }
 
-  .lead-plate {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-    gap: 12px;
+  .lead-side {
+    grid-column: 2;
+    align-items: flex-start;
+    text-align: left;
+    padding-top: 4px;
   }
 
   .archive-row {
@@ -1232,6 +1255,24 @@ h2 {
   .about-meta {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+
+  .lead-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 24px 4px;
+  }
+
+  .lead-meta-left {
+    flex-direction: row;
+    gap: 10px;
+    padding-top: 0;
+  }
+
+  .lead-side {
+    grid-column: 1;
+    align-items: flex-start;
+    text-align: left;
   }
 
   .gallery-grid {
@@ -1535,28 +1576,31 @@ h2 {
 
   var LEAD_PROJECTS = [
     {
-      index: '01 · 2025',
+      index: '01',
+      year: '2025',
       title: 'ZOE Hotel',
-      plateNote: 'Repositori publik · dokumentasi sistem & deployment tersedia di GitHub',
-      desc: 'Aplikasi web pemesanan hotel yang dibangun penuh dengan TypeScript, Next.js 16, React 19, dan Tailwind CSS v4. Dilengkapi dokumentasi alur sistem, changelog, dan panduan deployment.',
+      role: 'Proyek pribadi · dokumentasi lengkap',
+      desc: 'Aplikasi web pemesanan hotel dengan Next.js 16, React 19, TypeScript, dan Tailwind CSS v4, dilengkapi alur sistem, changelog, dan panduan deployment.',
       stack: 'Next.js 16 · React 19 · TypeScript · Tailwind CSS v4',
       repo: 'ZOEHotel',
       category: 'web'
     },
     {
-      index: '02 · 2025',
+      index: '02',
+      year: '2025',
       title: 'Beritarium',
-      plateNote: 'Repositori publik · panel admin & konfigurasi deployment Vercel',
-      desc: 'Portal berita berbasis Laravel 12 dengan panel administrasi Filament 3 dan basis data MySQL, disiapkan dengan konfigurasi deployment Vercel.',
+      role: 'Proyek pribadi · siap deploy Vercel',
+      desc: 'Portal berita berbasis Laravel 12 dengan panel administrasi Filament 3 dan basis data MySQL.',
       stack: 'Laravel 12 · Filament 3 · PHP 8.2 · MySQL',
       repo: 'beritarium',
       category: 'web'
     },
     {
-      index: '03 · 2025',
+      index: '03',
+      year: '2025',
       title: 'Sistem Inventaris TVRI',
-      plateNote: 'Proyek kerja praktik · TVRI Stasiun DKI Jakarta',
-      desc: 'Aplikasi pencatatan barang masuk dan keluar untuk mendukung website SAKTI TVRI Jakarta. Dikerjakan bersama tim dengan fitur ekspor data dan autentikasi pengguna.',
+      role: 'Proyek kerja praktik · tim',
+      desc: 'Aplikasi pencatatan barang masuk dan keluar untuk mendukung website SAKTI TVRI Jakarta dengan fitur ekspor data dan autentikasi pengguna.',
       stack: 'PHP · MySQL · SCSS · JavaScript',
       repo: 'SistemInventaris',
       category: 'web'
@@ -1716,28 +1760,32 @@ h2 {
     var rest = ARCHIVE_PROJECTS.filter(function (p) { return filter === 'all' || p.category === filter; });
 
     leads.forEach(function (p) {
-      var card = el('article', 'lead-card');
-      var plate = el('div', 'lead-plate');
-      plate.appendChild(el('span', 'lead-index', p.index));
-      plate.appendChild(el('div', 'lead-plate-title', p.title));
-      plate.appendChild(el('p', 'lead-plate-note', p.plateNote));
+      var row = el('a', 'lead-row');
+      row.href = GITHUB_BASE + p.repo;
+      row.target = '_blank';
+      row.rel = 'noopener';
 
-      var body = el('div', 'lead-body');
-      var top = el('div');
-      top.appendChild(el('h3', '', p.title));
-      top.appendChild(el('p', '', p.desc));
-      top.appendChild(el('p', 'lead-stack', p.stack));
+      var metaLeft = el('div', 'lead-meta-left');
+      metaLeft.appendChild(el('span', 'lead-index', p.index));
+      metaLeft.appendChild(el('span', 'lead-year', p.year));
 
-      var link = el('a', 'lead-link', 'Buka repositori ' + p.title + ' di GitHub');
-      link.href = GITHUB_BASE + p.repo;
-      link.target = '_blank';
-      link.rel = 'noopener';
+      var main = el('div', 'lead-main');
+      main.appendChild(el('h3', 'lead-title', p.title));
+      main.appendChild(el('p', 'lead-desc', p.desc));
 
-      body.appendChild(top);
-      body.appendChild(link);
-      card.appendChild(plate);
-      card.appendChild(body);
-      leadList.appendChild(card);
+      var side = el('div', 'lead-side');
+      side.appendChild(el('span', 'lead-role', p.role));
+      side.appendChild(el('span', 'lead-stack', p.stack));
+      var action = el('span', 'lead-action', 'Lihat repo ');
+      var arrow = el('span', 'lead-action-arrow', '\u2197');
+      arrow.setAttribute('aria-hidden', 'true');
+      action.appendChild(arrow);
+      side.appendChild(action);
+
+      row.appendChild(metaLeft);
+      row.appendChild(main);
+      row.appendChild(side);
+      leadList.appendChild(row);
     });
 
     shots.forEach(function (p) {
