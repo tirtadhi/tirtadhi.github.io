@@ -976,6 +976,87 @@ h2 {
   text-underline-offset: 4px;
 }
 
+/* Animated Back-to-Top Floating Button */
+.to-top {
+  position: fixed;
+  right: clamp(16px, 3vw, 32px);
+  bottom: clamp(16px, 3vw, 32px);
+  z-index: 45;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.92);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background-color 0.15s ease;
+}
+
+.to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.to-top:hover {
+  background: var(--accent-hover);
+  transform: translateY(-4px) scale(1.04);
+}
+
+.to-top:active {
+  transform: translateY(-1px) scale(0.97);
+}
+
+.to-top svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease;
+}
+
+.to-top:hover svg {
+  transform: translateY(-2px);
+}
+
+.hero-lottie {
+  width: 40px;
+  height: 40px;
+  margin: 34px auto 0;
+  opacity: 0.9;
+}
+
+#vanta-band {
+  position: relative;
+  overflow: hidden;
+}
+
+#vanta-band .wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.vanta-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(14, 16, 18, 0.72);
+  pointer-events: none;
+}
+
+[data-theme="light"] .vanta-scrim {
+  background: rgba(245, 243, 238, 0.84);
+}
+
+.site-footer .footer-note {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
 /* Tablet breakpoint */
 @media (max-width: 980px) {
   .about-grid {
@@ -1121,14 +1202,15 @@ h2 {
     <img class="hero-bg" src="assets/img/hero-dusk.webp" alt="" width="1344" height="756" fetchpriority="high">
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-content">
-      <h1>Tirta Adhi Samsara</h1>
+      <h1 id="hero-headline">Membangun aplikasi web dengan <span id="rn-stack">Laravel, Next.js, TypeScript, dan PHP</span></h1>
       <p class="hero-sub">
-        Software &amp; web developer berbasis di Tangerang. Membangun aplikasi web dengan Laravel, Next.js, TypeScript, dan PHP.
+        Tirta Adhi Samsara. Mahasiswa tingkat akhir S1 Teknik Informatika Universitas Pamulang di Tangerang. Pernah membangun sistem inventaris web saat magang di <span id="rn-tvri">TVRI Stasiun DKI Jakarta</span>.
       </p>
       <div class="hero-actions">
         <a class="btn btn-hero-primary" href="#proyek">Lihat proyek pilihan</a>
         <a class="btn btn-hero-secondary" href="#kontak">Kirim pesan</a>
       </div>
+      <div class="hero-lottie" id="hero-lottie" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -1139,9 +1221,9 @@ h2 {
       </div>
       <div class="about-text">
         <span class="section-num">01 / Tentang</span>
-        <h2>Latar belakang singkat</h2>
+        <h2>Fokus pada aplikasi web yang dipakai nyata</h2>
         <p>
-          Mahasiswa tingkat akhir S1 Teknik Informatika Universitas Pamulang yang berfokus pada pengembangan aplikasi web full-stack. Berpengalaman merancang sistem inventaris berbasis web saat magang di TVRI Stasiun DKI Jakarta, serta aktif membangun proyek pribadi dan tim menggunakan PHP, Laravel, TypeScript, dan Next.js.
+          Saya mengerjakan sisi antarmuka dan server untuk aplikasi web: mulai dari autentikasi pengguna, pengelolaan basis data MySQL, ekspor data, hingga deployment ke Vercel. Seluruh proyek yang ditampilkan di halaman ini adalah repositori orisinal dan kolaborasi tim, bukan fork.
         </p>
         <dl class="about-meta">
           <div>
@@ -1281,7 +1363,9 @@ h2 {
   </section>
 
   <section id="kontak">
-    <div class="wrap contact-grid">
+    <div id="vanta-band" style="padding: clamp(56px, 7.5vw, 108px) 0;">
+      <div class="vanta-scrim" aria-hidden="true"></div>
+      <div class="wrap contact-grid">
       <div>
         <span class="section-num">05 / Kontak</span>
         <h2>Hubungi saya</h2>
@@ -1320,6 +1404,7 @@ h2 {
         <button class="btn btn-primary" type="submit" id="submit-btn">Kirim pesan ke Tirta</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
+      </div>
     </div>
   </section>
 </main>
@@ -1327,10 +1412,24 @@ h2 {
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <span>&copy; 2026 Tirta Adhi Samsara · Tangerang, Indonesia</span>
-    <a href="#top">Kembali ke atas</a>
+    <span class="footer-note">Portofolio versi eksperimen animasi (GSAP, Motion, Lenis, Vanta, Rough Notation, Lottie)</span>
   </div>
 </footer>
 
+<button type="button" class="to-top" id="to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5"></path>
+    <path d="M5 12l7-7 7 7"></path>
+  </svg>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/rough-notation@0.5.1/lib/rough-notation.iife.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js" defer></script>
 <script>
 (function () {
   var GITHUB_BASE = 'https://github.com/tirtadhi/';
@@ -1688,6 +1787,191 @@ h2 {
       .finally(function () {
         submitBtn.disabled = false;
       });
+  });
+  // Animated back-to-top button
+  var toTopBtn = document.getElementById('to-top');
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lenisInstance = null;
+
+  function updateToTop() {
+    if (window.scrollY > 360) {
+      toTopBtn.classList.add('visible');
+    } else {
+      toTopBtn.classList.remove('visible');
+    }
+  }
+  window.addEventListener('scroll', updateToTop, { passive: true });
+  updateToTop();
+
+  toTopBtn.addEventListener('click', function () {
+    if (lenisInstance && !prefersReduced) {
+      lenisInstance.scrollTo(0, { duration: 1.0 });
+    } else {
+      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+    }
+  });
+
+  // Experimental animation stack (Lenis, GSAP, Motion via Web Animations API, Rough Notation, Lottie, Vanta.js)
+  window.addEventListener('load', function () {
+    if (prefersReduced) return;
+
+    // 1. Lenis smooth scroll
+    if (typeof window.Lenis === 'function') {
+      lenisInstance = new window.Lenis({ duration: 1.05, smoothWheel: true });
+      function raf(time) {
+        lenisInstance.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+
+    // 2. GSAP + ScrollTrigger entrance & section reveal
+    if (window.gsap) {
+      if (window.ScrollTrigger) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+      }
+      window.gsap.from('.hero-content h1, .hero-sub, .hero-actions', {
+        y: 26,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+      });
+
+      if (window.ScrollTrigger) {
+        window.gsap.utils.toArray('.lead-card, .shot-card, .ledger-item, .spec-row').forEach(function (item) {
+          window.gsap.from(item, {
+            y: 22,
+            opacity: 0,
+            duration: 0.65,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 88%',
+              once: true
+            }
+          });
+        });
+      }
+    }
+
+    // 3. Motion-style tactile button spring (Web Animations API, zero extra bundle risk)
+    document.querySelectorAll('.btn, .cta-pill, .filter-btn').forEach(function (btn) {
+      btn.addEventListener('pointerdown', function () {
+        if (btn.animate) {
+          btn.animate(
+            [{ transform: 'scale(1)' }, { transform: 'scale(0.96)' }, { transform: 'scale(1)' }],
+            { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          );
+        }
+      });
+    });
+
+    // 4. Rough Notation hand-drawn highlights on concrete facts
+    if (window.RoughNotation && window.RoughNotation.annotate) {
+      var stackEl = document.getElementById('rn-stack');
+      var tvriEl = document.getElementById('rn-tvri');
+      if (stackEl) {
+        var a1 = window.RoughNotation.annotate(stackEl, {
+          type: 'underline',
+          color: '#E2C59F',
+          strokeWidth: 2,
+          padding: 2,
+          animationDuration: 700
+        });
+        setTimeout(function () { a1.show(); }, 650);
+      }
+      if (tvriEl) {
+        var a2 = window.RoughNotation.annotate(tvriEl, {
+          type: 'highlight',
+          color: 'rgba(226, 197, 159, 0.22)',
+          multiline: true,
+          padding: 2,
+          animationDuration: 700
+        });
+        setTimeout(function () { a2.show(); }, 1150);
+      }
+    }
+
+    // 5. Lottie animated scroll cue (self-contained JSON, zero broken external links)
+    var lottieEl = document.getElementById('hero-lottie');
+    if (window.lottie && lottieEl) {
+      var scrollCueData = {
+        v: '5.7.4',
+        fr: 30,
+        ip: 0,
+        op: 60,
+        w: 40,
+        h: 40,
+        nm: 'scroll-cue',
+        ddd: 0,
+        assets: [],
+        layers: [{
+          ddd: 0,
+          ind: 1,
+          ty: 4,
+          nm: 'chevron',
+          sr: 1,
+          ks: {
+            o: { a: 1, k: [{ t: 0, s: [35] }, { t: 30, s: [100] }, { t: 60, s: [35] }] },
+            r: { a: 0, k: 0 },
+            p: { a: 1, k: [{ t: 0, s: [20, 16, 0] }, { t: 30, s: [20, 24, 0] }, { t: 60, s: [20, 16, 0] }] },
+            a: { a: 0, k: [0, 0, 0] },
+            s: { a: 0, k: [100, 100, 100] }
+          },
+          ao: 0,
+          shapes: [{
+            ty: 'sh',
+            ks: { a: 0, k: { i: [[0,0],[0,0],[0,0]], o: [[0,0],[0,0],[0,0]], v: [[-8,-4],[0,4],[8,-4]], c: false } },
+            nm: 'path'
+          }, {
+            ty: 'st',
+            c: { a: 0, k: [0.97, 0.96, 0.94, 1] },
+            o: { a: 0, k: 100 },
+            w: { a: 0, k: 2 },
+            lc: 2,
+            lj: 2,
+            nm: 'stroke'
+          }],
+          ip: 0,
+          op: 60,
+          st: 0,
+          bm: 0
+        }]
+      };
+      window.lottie.loadAnimation({
+        container: lottieEl,
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        animationData: scrollCueData
+      });
+    }
+
+    // 6. Vanta.js subtle fog behind the Contact section
+    var vantaEl = document.getElementById('vanta-band');
+    if (window.VANTA && window.VANTA.FOG && vantaEl) {
+      try {
+        window.VANTA.FOG({
+          el: vantaEl,
+          THREE: window.THREE,
+          mouseControls: true,
+          touchControls: false,
+          gyroControls: false,
+          minHeight: 200,
+          minWidth: 200,
+          highlightColor: 0x3b3530,
+          midtoneColor: 0x22262b,
+          lowlightColor: 0x101215,
+          baseColor: 0x0e1012,
+          blurFactor: 0.75,
+          speed: 0.6,
+          zoom: 0.9
+        });
+      } catch (e) {}
+    }
   });
 })();
 </script>
