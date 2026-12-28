@@ -239,32 +239,64 @@ img {
 }
 
 .theme-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 14px;
-  background: rgba(14, 16, 18, 0.45);
-  color: #F7F5F0;
-  border: 1px solid rgba(247, 245, 240, 0.45);
-  border-radius: 6px;
-  font: 500 0.85rem/1 var(--font-body);
-  white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  justify-content: flex-start;
+  width: 58px;
+  height: 32px;
+  padding: 3px;
+  margin: 6px 0;
+  background: rgba(14, 16, 18, 0.55);
+  border: 1px solid rgba(247, 245, 240, 0.55);
+  border-radius: 999px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
 }
 
 .theme-btn:hover {
-  background: rgba(14, 16, 18, 0.78);
+  background: rgba(14, 16, 18, 0.8);
+}
+
+.theme-knob {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #F7F5F0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0E1012;
+  transform: translateX(0);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-btn[aria-checked="true"] .theme-knob {
+  transform: translateX(26px);
+}
+
+.theme-knob svg {
+  width: 14px;
+  height: 14px;
 }
 
 .site-header.scrolled .theme-btn {
-  background: transparent;
-  color: var(--ink);
+  background: var(--plate);
   border-color: var(--control-border);
 }
 
 .site-header.scrolled .theme-btn:hover {
-  background: var(--plate);
+  background: var(--line);
+}
+
+.site-header.scrolled .theme-knob {
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .cta-pill {
@@ -1178,7 +1210,13 @@ h2 {
     <a class="brand" href="#top">tirtadhi.</a>
 
     <div class="header-right">
-      <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="true">Mode terang</button>
+      <button type="button" class="theme-btn" id="theme-toggle" role="switch" aria-checked="true" aria-label="Mode gelap" title="Ubah tema gelap atau terang">
+        <span class="theme-knob" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="theme-icon">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </span>
+      </button>
       <a class="cta-pill" href="#kontak">
         <span>Hubungi saya</span>
         <span class="cta-pill-box" aria-hidden="true">&#8250;</span>
@@ -1202,9 +1240,9 @@ h2 {
     <img class="hero-bg" src="assets/img/hero-dusk.webp" alt="" width="1344" height="756" fetchpriority="high">
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-content">
-      <h1 id="hero-headline">Membangun aplikasi web dengan <span id="rn-stack">Laravel, Next.js, TypeScript, dan PHP</span></h1>
+      <h1 id="hero-headline">Tirta Adhi Samsara</h1>
       <p class="hero-sub">
-        Tirta Adhi Samsara. Mahasiswa tingkat akhir S1 Teknik Informatika Universitas Pamulang di Tangerang. Pernah membangun sistem inventaris web saat magang di <span id="rn-tvri">TVRI Stasiun DKI Jakarta</span>.
+        Web developer untuk <span id="rn-stack">Laravel, Next.js, TypeScript, dan PHP</span>.
       </p>
       <div class="hero-actions">
         <a class="btn btn-hero-primary" href="#proyek">Lihat proyek pilihan</a>
@@ -1221,9 +1259,9 @@ h2 {
       </div>
       <div class="about-text">
         <span class="section-num">01 / Tentang</span>
-        <h2>Fokus pada aplikasi web yang dipakai nyata</h2>
+        <h2>Latar belakang singkat</h2>
         <p>
-          Saya mengerjakan sisi antarmuka dan server untuk aplikasi web: mulai dari autentikasi pengguna, pengelolaan basis data MySQL, ekspor data, hingga deployment ke Vercel. Seluruh proyek yang ditampilkan di halaman ini adalah repositori orisinal dan kolaborasi tim, bukan fork.
+          Mahasiswa tingkat akhir S1 Teknik Informatika Universitas Pamulang di Tangerang. Berpengalaman membangun sistem inventaris berbasis web saat magang di <span id="rn-tvri">TVRI Stasiun DKI Jakarta</span>, serta proyek web pribadi dan tim menggunakan PHP, Laravel, TypeScript, dan Next.js.
         </p>
         <dl class="about-meta">
           <div>
@@ -1700,12 +1738,17 @@ h2 {
 
   renderProjects('all');
 
-  // Theme toggle (dark default / light option)
+  // Theme toggle switch (dark default / light option)
   var themeBtn = document.getElementById('theme-toggle');
+  var themeIcon = document.getElementById('theme-icon');
+  var MOON_PATH = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+  var SUN_PATH = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+
   function syncThemeLabel() {
     var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-    themeBtn.textContent = isDark ? 'Mode terang' : 'Mode gelap';
-    themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    themeBtn.setAttribute('aria-checked', isDark ? 'true' : 'false');
+    themeBtn.setAttribute('aria-label', isDark ? 'Mode gelap aktif, klik untuk mode terang' : 'Mode terang aktif, klik untuk mode gelap');
+    themeIcon.innerHTML = isDark ? MOON_PATH : SUN_PATH;
   }
   syncThemeLabel();
 
