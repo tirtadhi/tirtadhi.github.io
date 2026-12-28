@@ -1082,6 +1082,73 @@ h2 {
   transform: translateY(-2px);
 }
 
+/* Lightweight Splash Screen */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--bg);
+  color: var(--ink);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+}
+
+.splash.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-mark {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: splashIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-bar {
+  width: 140px;
+  height: 2px;
+  background: var(--line);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.splash-bar-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: splashLoad 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes splashIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashLoad {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    display: none;
+  }
+}
+
 /* Tablet breakpoint */
 @media (max-width: 980px) {
   .about-grid {
@@ -1193,6 +1260,10 @@ h2 {
 </style>
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true">
+  <span class="splash-mark">tirtadhi.</span>
+  <span class="splash-bar"><span class="splash-bar-fill"></span></span>
+</div>
 <a class="skip-link" href="#main">Lewati ke konten utama</a>
 
 <header class="site-header" id="site-header">
@@ -1813,9 +1884,25 @@ h2 {
         submitBtn.disabled = false;
       });
   });
+  // Lightweight splash screen (auto-dismiss with safety fallback)
+  var splash = document.getElementById('splash');
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (splash) {
+    if (prefersReduced) {
+      splash.remove();
+    } else {
+      var hideSplash = function () {
+        if (!splash || splash.classList.contains('done')) return;
+        splash.classList.add('done');
+        setTimeout(function () { if (splash.parentNode) splash.remove(); }, 500);
+      };
+      setTimeout(hideSplash, 950);
+      window.addEventListener('load', function () { setTimeout(hideSplash, 700); }, { once: true });
+    }
+  }
+
   // Lightweight animated back-to-top button (native smooth scroll, zero heavy libs)
   var toTopBtn = document.getElementById('to-top');
-  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function updateToTop() {
     if (window.scrollY > 360) {
