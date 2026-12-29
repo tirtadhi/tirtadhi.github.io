@@ -40,8 +40,7 @@
   --accent-ink: #0E1012;
   --danger: #FF8A8E;
   --hero-ink: #F7F5F0;
-  --hero-fade: #0E1012;
-  --header-bg-scrolled: rgba(14, 16, 18, 0.94);
+  --header-bg-scrolled: rgba(14, 16, 18, 0.86);
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --pad-x: clamp(20px, 4.5vw, 72px);
 }
@@ -59,8 +58,7 @@
   --accent-ink: #FFFFFF;
   --danger: #9B2226;
   --hero-ink: #F7F5F0;
-  --hero-fade: #F5F3EE;
-  --header-bg-scrolled: rgba(245, 243, 238, 0.95);
+  --header-bg-scrolled: rgba(245, 243, 238, 0.88);
 }
 
 *, *::before, *::after {
@@ -69,7 +67,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 84px;
 }
 
 body {
@@ -79,6 +77,7 @@ body {
   font: 400 1rem/1.65 var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.35s ease;
 }
 
 a[href],
@@ -141,25 +140,17 @@ img {
   display: block;
 }
 
-/* Header inspired by reference: left stacked nav, center wordmark, right CTA */
-.site-header {
-  position: fixed;
+/* Hero Top Navigation (stacked left links, scrolls naturally with hero) */
+.hero-nav {
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 50;
-  padding: 20px var(--pad-x);
-  transition: background-color 0.2s ease, border-color 0.2s ease, padding 0.2s ease;
-  border-bottom: 1px solid transparent;
+  z-index: 4;
+  padding: 22px var(--pad-x);
 }
 
-.site-header.scrolled {
-  background: var(--header-bg-scrolled);
-  border-bottom-color: var(--line);
-  padding: 12px var(--pad-x);
-}
-
-.header-grid {
+.hero-nav-grid {
   width: 100%;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -167,27 +158,16 @@ img {
   gap: 16px;
 }
 
-.site-header.scrolled .header-grid {
-  align-items: center;
-}
-
-.nav-left {
+.nav-stack {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.site-header.scrolled .nav-left {
-  flex-direction: row;
-  align-items: center;
-  gap: 4px;
-}
-
-.nav-left a {
+.nav-stack a {
   display: inline-flex;
   align-items: center;
   min-height: 30px;
@@ -196,22 +176,73 @@ img {
   font-weight: 500;
   color: var(--hero-ink);
   text-decoration: none;
-  transition: opacity 0.15s ease, color 0.15s ease;
+  transition: opacity 0.18s ease;
 }
 
-.site-header.scrolled .nav-left a {
+.nav-stack a:hover {
+  opacity: 0.72;
+}
+
+/* Smooth Slide-Down Sticky Header (never snaps flex-direction) */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 12px var(--pad-x);
+  background: var(--header-bg-scrolled);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease,
+    background-color 0.4s ease,
+    border-color 0.35s ease;
+}
+
+.site-header.visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.header-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-left a {
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
-  padding: 0 10px;
+  padding: 0 12px;
+  font-size: 0.92rem;
+  font-weight: 500;
   color: var(--ink);
+  text-decoration: none;
   border-radius: 4px;
+  transition: background-color 0.18s ease, color 0.3s ease;
 }
 
 .nav-left a:hover {
-  opacity: 0.78;
-}
-
-.site-header.scrolled .nav-left a:hover {
-  opacity: 1;
   background: var(--plate);
 }
 
@@ -219,16 +250,17 @@ img {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 1.35rem;
+  font-size: 1.32rem;
   font-weight: 700;
   letter-spacing: -0.04em;
   text-decoration: none;
-  color: var(--hero-ink);
+  color: var(--ink);
   white-space: nowrap;
+  transition: color 0.3s ease;
 }
 
-.site-header.scrolled .brand {
-  color: var(--ink);
+.hero-nav .brand {
+  color: var(--hero-ink);
 }
 
 .header-right {
@@ -247,10 +279,15 @@ img {
   height: 32px;
   padding: 3px;
   margin: 6px 0;
-  background: rgba(14, 16, 18, 0.55);
-  border: 1px solid rgba(247, 245, 240, 0.55);
+  background: var(--plate);
+  border: 1px solid var(--control-border);
   border-radius: 999px;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.hero-nav .theme-btn {
+  background: rgba(14, 16, 18, 0.55);
+  border-color: rgba(247, 245, 240, 0.55);
 }
 
 .theme-btn::after {
@@ -260,6 +297,10 @@ img {
 }
 
 .theme-btn:hover {
+  background: var(--line);
+}
+
+.hero-nav .theme-btn:hover {
   background: rgba(14, 16, 18, 0.8);
 }
 
@@ -267,13 +308,18 @@ img {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #F7F5F0;
+  background: var(--ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #0E1012;
+  color: var(--bg);
   transform: translateX(0);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease;
+}
+
+.hero-nav .theme-knob {
+  background: #F7F5F0;
+  color: #0E1012;
 }
 
 .theme-btn[aria-checked="true"] .theme-knob {
@@ -283,20 +329,6 @@ img {
 .theme-knob svg {
   width: 14px;
   height: 14px;
-}
-
-.site-header.scrolled .theme-btn {
-  background: var(--plate);
-  border-color: var(--control-border);
-}
-
-.site-header.scrolled .theme-btn:hover {
-  background: var(--line);
-}
-
-.site-header.scrolled .theme-knob {
-  background: var(--ink);
-  color: var(--bg);
 }
 
 .cta-pill {
@@ -445,12 +477,59 @@ img {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(14, 16, 18, 0.56) 0%,
-    rgba(14, 16, 18, 0.42) 48%,
-    rgba(14, 16, 18, 0.72) 84%,
-    var(--hero-fade) 100%
+    rgba(14, 16, 18, 0.52) 0%,
+    rgba(14, 16, 18, 0.34) 50%,
+    rgba(14, 16, 18, 0.22) 78%,
+    rgba(14, 16, 18, 0) 100%
   );
   pointer-events: none;
+}
+
+.hero-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: clamp(180px, 34vh, 360px);
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-fade-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 16, 18, 0) 0%,
+    rgba(14, 16, 18, 0.22) 32%,
+    rgba(14, 16, 18, 0.62) 64%,
+    rgba(14, 16, 18, 0.92) 86%,
+    #0E1012 100%
+  );
+  opacity: 1;
+}
+
+.hero-fade-light {
+  background: linear-gradient(
+    180deg,
+    rgba(245, 243, 238, 0) 0%,
+    rgba(245, 243, 238, 0.2) 30%,
+    rgba(245, 243, 238, 0.58) 58%,
+    rgba(245, 243, 238, 0.9) 82%,
+    #F5F3EE 100%
+  );
+  opacity: 0;
+}
+
+[data-theme="light"] .hero-fade-dark {
+  opacity: 0;
+}
+
+[data-theme="light"] .hero-fade-light {
+  opacity: 1;
+}
+
+section.hero {
+  border-bottom: 0;
 }
 
 .hero-content {
@@ -1214,6 +1293,16 @@ h2 {
 
 /* Mobile breakpoint */
 @media (max-width: 760px) {
+  .hero-nav {
+    display: none;
+  }
+
+  .site-header {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
   .header-grid {
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
@@ -1229,6 +1318,9 @@ h2 {
 
   .menu-btn {
     display: inline-flex;
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--control-border);
   }
 
   .brand {
@@ -1315,7 +1407,7 @@ h2 {
 </div>
 <a class="skip-link" href="#main">Lewati ke konten utama</a>
 
-<header class="site-header" id="site-header">
+<header class="site-header" id="site-header" aria-label="Navigasi tetap">
   <div class="header-grid">
     <nav aria-label="Navigasi utama">
       <ul class="nav-left">
@@ -1359,8 +1451,38 @@ h2 {
 
 <main id="main">
   <section class="hero" id="top" aria-label="Beranda">
+    <div class="hero-nav">
+      <div class="hero-nav-grid">
+        <nav aria-label="Navigasi hero">
+          <ul class="nav-stack">
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#proyek">Proyek</a></li>
+            <li><a href="#pengalaman">Pengalaman</a></li>
+            <li><a href="#keahlian">Keahlian</a></li>
+          </ul>
+        </nav>
+
+        <a class="brand" href="#top">tirtadhi.</a>
+
+        <div class="header-right">
+          <button type="button" class="theme-btn" id="theme-toggle-hero" role="switch" aria-checked="true" aria-label="Mode gelap" title="Ubah tema gelap atau terang">
+            <span class="theme-knob" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="theme-icon-hero">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </button>
+          <a class="cta-pill" href="#kontak">
+            <span>Hubungi saya</span>
+            <span class="cta-pill-box" aria-hidden="true">&#8250;</span>
+          </a>
+        </div>
+      </div>
+    </div>
     <img class="hero-bg" src="assets/img/hero-dusk.webp" alt="" width="1344" height="756" fetchpriority="high">
     <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-fade hero-fade-dark" aria-hidden="true"></div>
+    <div class="hero-fade hero-fade-light" aria-hidden="true"></div>
     <div class="hero-content">
       <h1 id="hero-headline">Tirta Adhi Samsara</h1>
       <p class="hero-sub">
@@ -1725,13 +1847,15 @@ h2 {
 
   var header = document.getElementById('site-header');
   function updateHeader() {
-    if (window.scrollY > 80) {
-      header.classList.add('scrolled');
+    var threshold = Math.max(240, window.innerHeight * 0.5);
+    if (window.scrollY > threshold) {
+      header.classList.add('visible');
     } else {
-      header.classList.remove('scrolled');
+      header.classList.remove('visible');
     }
   }
   window.addEventListener('scroll', updateHeader, { passive: true });
+  window.addEventListener('resize', updateHeader, { passive: true });
   updateHeader();
 
   var leadList = document.getElementById('lead-list');
@@ -1847,25 +1971,38 @@ h2 {
 
   renderProjects('all');
 
-  // Theme toggle switch (dark default / light option)
-  var themeBtn = document.getElementById('theme-toggle');
-  var themeIcon = document.getElementById('theme-icon');
+  // Theme toggle switches (synced between hero nav & sticky header)
+  var themeBtns = [
+    document.getElementById('theme-toggle'),
+    document.getElementById('theme-toggle-hero')
+  ].filter(Boolean);
+  var themeIcons = [
+    document.getElementById('theme-icon'),
+    document.getElementById('theme-icon-hero')
+  ].filter(Boolean);
   var MOON_PATH = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
   var SUN_PATH = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
 
   function syncThemeLabel() {
     var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-    themeBtn.setAttribute('aria-checked', isDark ? 'true' : 'false');
-    themeBtn.setAttribute('aria-label', isDark ? 'Mode gelap aktif, klik untuk mode terang' : 'Mode terang aktif, klik untuk mode gelap');
-    themeIcon.innerHTML = isDark ? MOON_PATH : SUN_PATH;
+    var label = isDark ? 'Mode gelap aktif, klik untuk mode terang' : 'Mode terang aktif, klik untuk mode gelap';
+    themeBtns.forEach(function (btn) {
+      btn.setAttribute('aria-checked', isDark ? 'true' : 'false');
+      btn.setAttribute('aria-label', label);
+    });
+    themeIcons.forEach(function (icon) {
+      icon.innerHTML = isDark ? MOON_PATH : SUN_PATH;
+    });
   }
   syncThemeLabel();
 
-  themeBtn.addEventListener('click', function () {
-    var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    syncThemeLabel();
+  themeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncThemeLabel();
+    });
   });
 
   // Mobile menu toggle
