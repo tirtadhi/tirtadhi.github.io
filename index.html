@@ -223,7 +223,7 @@ img {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -233,12 +233,13 @@ img {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 12px;
-  font-size: 0.92rem;
+  padding: 0 9px;
+  font-size: 0.88rem;
   font-weight: 500;
   color: var(--ink);
   text-decoration: none;
   border-radius: 4px;
+  white-space: nowrap;
   transition: background-color 0.18s ease, color 0.3s ease;
 }
 
@@ -1291,8 +1292,8 @@ h2 {
   }
 }
 
-/* Mobile breakpoint */
-@media (max-width: 760px) {
+/* Compact nav breakpoint (prevents crowding on tablets & narrow laptops) */
+@media (max-width: 1024px) {
   .hero-nav {
     display: none;
   }
@@ -1335,7 +1336,10 @@ h2 {
   .cta-pill {
     display: none;
   }
+}
 
+/* Mobile breakpoint */
+@media (max-width: 760px) {
   .about-grid {
     grid-template-columns: 1fr;
   }
@@ -1430,7 +1434,7 @@ h2 {
         </span>
       </button>
       <a class="cta-pill" href="#kontak">
-        <span>Hubungi saya</span>
+        <span>Kontak</span>
         <span class="cta-pill-box" aria-hidden="true">&#8250;</span>
       </a>
     </div>
